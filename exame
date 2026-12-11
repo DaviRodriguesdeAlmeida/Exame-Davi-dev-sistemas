@@ -1,0 +1,17 @@
+o que fazer 
+
+registrar os descartes realizados em cada ponto
+para registrar o descarte do cidados precisa ligar um descarte a um ponto e a um cidados e dados como o que foi descartado
+o que posso criar no banco
+ligar um descarte a um ponto de coleta
+
+Schema::create('ponto_coletas', function (Blueprint $table) {
+    $table->id();
+    $table->string('nome_do_item');
+    $table->string('tipo_de_residuo');
+    $table->foreignId('user_id')->constrained('ponto_coletas')->onDelete('cascade');
+    $table->timestamps();
+});
+
+
+e buscar o total de residuos arrecadados
